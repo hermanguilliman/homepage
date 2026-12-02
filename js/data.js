@@ -115,10 +115,10 @@ window.SITE_DATA = {
         username: "hermanguilliman",
         repos: [
             {
-                repo: "hermanguilliman/SonyaServer",
-                desc: "Лёгкий HTTP-сервер для удалённого управления компьютером",
-                lang: "Go",
-                accent: "#06b6d4",
+                repo: "hermanguilliman/win98-newtab",
+                desc: "Chrome-расширение: новая вкладка в стиле рабочего стола Windows 98 с закладками",
+                lang: "JavaScript",
+                accent: "#a855f7",
             },
             {
                 repo: "hermanguilliman/kwork-helper",
@@ -127,16 +127,16 @@ window.SITE_DATA = {
                 accent: "#c9f24b",
             },
             {
-                repo: "hermanguilliman/win98-newtab",
-                desc: "Chrome-расширение: новая вкладка в стиле рабочего стола Windows 98 с закладками",
-                lang: "JavaScript",
-                accent: "#a855f7",
-            },
-            {
                 repo: "hermanguilliman/banana_clock",
                 desc: "Автономные часы с веб-интерфейсом на Wemos D1 Mini v4, TM1637 и DS3231",
                 lang: "C++",
                 accent: "#f59e0b",
+            },
+            {
+                repo: "hermanguilliman/SonyaServer",
+                desc: "Лёгкий HTTP-сервер для удалённого управления компьютером",
+                lang: "Go",
+                accent: "#06b6d4",
             },
         ],
     },

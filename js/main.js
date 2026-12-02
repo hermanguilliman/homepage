@@ -318,7 +318,41 @@
                     : "Ничего не найдено";
         }
 
+        layoutGrids();
         refreshCards();
+    }
+
+    // Centre an incomplete last row: 12 tracks, each card spans 4/6/12
+    // depending on how many 300px cards fit, so 1 or 2 leftovers sit in the middle.
+    function layoutGrids() {
+        const CARD_MIN = 300; // same minimum the old minmax(300px) grid used
+        [servicesGrid, githubGrid].forEach((grid) => {
+            if (!grid) return;
+            const items = Array.from(grid.children).filter((el) => !el.hidden);
+            if (!items.length) return;
+
+            const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+            const width = grid.clientWidth;
+            const perRow =
+                width >= 3 * CARD_MIN + 2 * gap
+                    ? 3
+                    : width >= 2 * CARD_MIN + gap
+                      ? 2
+                      : 1;
+            const span = 12 / perRow;
+
+            const rest = items.length % perRow;
+            const first = items.length - rest;
+            const centred = rest ? (12 - rest * span) / 2 + 1 : 1;
+
+            items.forEach((el, i) => {
+                const col =
+                    i < first
+                        ? (i % perRow) * span + 1
+                        : centred + (i - first) * span;
+                el.style.gridColumn = `${col} / span ${span}`;
+            });
+        });
     }
 
     function refreshCards() {
@@ -1529,6 +1563,16 @@
     if (resetBtn) {
         resetBtn.addEventListener("click", () => resetFilters(true));
     }
+
+    // Column count depends on width, so re-centre after a resize.
+    let layoutRaf = 0;
+    window.addEventListener("resize", () => {
+        if (layoutRaf) return;
+        layoutRaf = requestAnimationFrame(() => {
+            layoutRaf = 0;
+            layoutGrids();
+        });
+    });
 
     if (githubAllLink) {
         if (GH_PLACEHOLDER || !GH.username) {
